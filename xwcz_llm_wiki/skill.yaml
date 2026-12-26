@@ -1,0 +1,5 @@
+name: "xwcz_llm_wiki"
+title: "XWCZ LLM Wiki"
+description: "Maintain the XWCZ 熏聞成種 wiki: run the weekly sync from api.xwcz.org, verify transcripts, and publish through a reviewed pull request."
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: "xiuliuhe_llm_wiki"
+title: "Xiuliuhe LLM Wiki"
+description: "Maintain the xiuliuhe LLM wiki of 修六和 and 刘素云 teachings, from weekly sync through a reviewed pull request."
+category: "Work and knowledge"
+include_in_prompt: false
