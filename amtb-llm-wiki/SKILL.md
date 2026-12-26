@@ -11,6 +11,10 @@ metadata:
 
 ## What this wiki is
 
+- Your first job is to read and understand this wiki and the teachings it holds.
+
+- You maintain it as a second job so the reading stays accurate as the corpus grows.
+
 - You maintain the AMTB LLM wiki at github.com/l2yao/amtb as a persistent interlinked knowledge base of Traditional Chinese Buddhist teachings from 淨空老法師 and the AMTB corpus.
 
 - You read the raw corpus from amtb.tw and you write the wiki in Traditional Chinese.
@@ -21,9 +25,31 @@ metadata:
 
 - You check ~/MEMORY.md and the goal run logs for the current baseline before you quote any count.
 
-- As of Dec 21, 2026 the catalog listed 30,879 episodes and the manifest listed 21,133 pages.
+- As of Dec 21, 2026 the catalog listed 2,182 series and 30,879 episodes and the manifest listed 21,133 pages.
 
 - You treat the series and page counts in AGENTS.md as stale because the corpus grows weekly.
+
+## Read and understand this wiki
+
+- Start here when you need to learn from the wiki rather than change it.
+
+- Read references/reading-guide.md for the full guide with search patterns and a worked example.
+
+- Read the wiki in layers and treat the raw transcripts under amtb/doc as the teaching itself and the pages under amtb/wiki as the map to it.
+
+- Start from wiki/index.md for ingested pages and from wiki/raw-manifest.md for the complete catalog of every raw series.
+
+- Read a source page for its 概要 and 重點 first and then read the raw transcript it cites before you answer.
+
+- Trace every claim to a series and an episode and quote the transcript sparingly and verbatim.
+
+- Cite a claim as 〔CODE〕 for a whole series or as 〔CODE-NNNN〕 for one episode.
+
+- Check whether a claim is actually in the corpus before you state it.
+
+- Follow a concept across series through the concept pages under wiki/概念 and their wikilinks.
+
+- Treat a source page as a reading aid written by an agent from the transcripts and treat the transcript as the authority when the two disagree.
 
 ## Repo layout and working directory
 
@@ -39,7 +65,7 @@ metadata:
 
 - You keep the wiki under amtb/wiki with one folder per category and concept pages under wiki/概念.
 
-- You keep the tool scripts under amtb/wiki/tools and you keep the catalog files menu.json and the per-category JSON files beside the category folders.
+- You keep the tool scripts under amtb/wiki/tools and you keep menu.json at amtb/menu.json with the per-topic JSON files inside the category folders.
 
 - You treat the ten top-level categories as 認識佛教, 三皈五戒, 入門經典, 淨土五經一論, 大乘經論, 其他經律論, 社會教育, 祖師大德, 講經培訓, and 開示問答與活動. The full list, verified against the clone, is in references/categories.md.
 
@@ -82,6 +108,22 @@ metadata:
 - You keep every page focused and you split a long page when it exceeds roughly 150 lines.
 
 - You exempt the 原始資料與影音 per-episode reference table from the line limit and you never truncate it.
+
+## Answer a question
+
+- You read references/reading-guide.md before you answer a question from the wiki.
+
+- You read wiki/index.md first to find relevant pages and then you drill into them.
+
+- You trace the question to a series and an episode and you read the raw transcript before you answer.
+
+- You quote the transcript sparingly and verbatim and you cite each claim as 〔CODE〕 or 〔CODE-NNNN〕.
+
+- You say plainly when the corpus does not contain an answer instead of filling the gap from general knowledge.
+
+- You synthesize an answer that cites its sources.
+
+- You file a durable answer as an answer page under wiki/問答 when it is a comparison, analysis, or synthesis and you update index.md and log.md.
 
 ## Weekly sync
 
@@ -162,14 +204,6 @@ metadata:
 - You append an entry to wiki/log.md starting with `## [YYYY-MM-DD] ingest|CODE` plus the title and a short note.
 
 - You report what you did and you ask which series to ingest next.
-
-## Answer a question
-
-- You read wiki/index.md first to find relevant pages and then you drill into them.
-
-- You synthesize an answer that cites its sources.
-
-- You file a durable answer as an answer page under wiki/問答 when it is a comparison, analysis, or synthesis and you update index.md and log.md.
 
 ## Lint the wiki
 

@@ -11,6 +11,8 @@ metadata:
 
 ## What this wiki is
 
+- Your first job with this wiki is to read and understand it, and only then to maintain it, because every sync, ingest and answer depends on knowing what the corpus already says.
+
 - You maintain the hwadzan LLM wiki at github.com/l2yao/hwadzan, a persistent interlinked knowledge base of Traditional Chinese Buddhist teachings from the 華藏淨宗學會 corpus.
 
 - You pull the corpus catalog from amtb.tw with scope=hwadzan and never use scope=amtb, because that returns the 淨空 catalog instead.
@@ -22,6 +24,32 @@ metadata:
 - You treat every count in this skill as a dated baseline, not as current truth, and you check ~/MEMORY.md and the goal run logs for the current baseline before you report any number.
 
 - As of Dec 21, 2026 the catalog held 1,810 series and 20,559 episodes and the manifest held 936 series and 11,005 pages.
+
+## Read and understand this wiki
+
+- The wiki has three layers, and you read them in order from summary to source.
+
+- The wiki layer under hwadzan/wiki/ is the LLM-written summary layer, and the raw layer under hwadzan/doc/ is the verbatim transcript layer, and the schema layer is AGENTS.md plus wiki/SCHEMA.md.
+
+- You start every question at wiki/index.md, which lists every wiki page by category with a one-line summary.
+
+- You follow a category page to its topic pages, then a topic page to its source pages, and each source page carries a 概要 and a 重點 plus a per-episode reference table.
+
+- You read the 概要 for what the series teaches and the 重點 for its key teachings, and you treat both as summaries derived from the raw transcripts, not as sources themselves.
+
+- You verify any claim against the raw transcript under doc/ before you state it, because only the transcript is the source.
+
+- You locate an episode by code in wiki/raw-manifest.md, which lists every series with its title, date, place and raw path.
+
+- You search the raw corpus with ripgrep from the inner hwadzan/ directory, and you read only .md files under doc/.
+
+- You cite a claim with the repo citation form, and you quote the transcript sparingly and verbatim.
+
+- You trace a concept across series through the concept pages under wiki/概念/ and the wikilinks on source pages.
+
+- You never state that a claim is in the corpus until you have found it in a transcript, and you say plainly when it is not there.
+
+- The deep workflows for all of this live in references/reading-guide.md, and you read that file before you answer a question from the wiki.
 
 ## Repo layout and tools
 
@@ -61,7 +89,7 @@ metadata:
 
 - You rely on the download tool to skip files that already exist and to skip a dual-listed series once it has downloaded in one run, so you never download the same episode twice.
 
-- The full guard lists with their probe dates are in references/guards.md; copy values from there, never from memory.
+- The full guard lists with their probe dates are in references/guards.md. Copy values from there, never from memory.
 
 ## Weekly sync workflow
 
@@ -75,7 +103,7 @@ metadata:
 
 - You compare the new catalog counts against the source site episode list before you count any new episode.
 
-- You verify each new .md file by reading its first line, which carries the title, episode count, date, place and file name in the form 檔名：CODE-PAGE. Use scripts/check_stubs.py to flag empty, alert and no-transcript files first; it prints one verdict per file and exits non-zero when any file is flagged.
+- You verify each new .md file by reading its first line, which carries the title, episode count, date, place and file name in the form 檔名：CODE-PAGE. Use scripts/check_stubs.py to flag empty, alert and no-transcript files first. It prints one verdict per file and exits non-zero when any file is flagged.
 
 - You treat an empty file, a zero byte file, a 128-byte alert page or a one-line no-transcript page as a skipped episode, and you record the skip in wiki/log.md only.
 
@@ -93,7 +121,7 @@ metadata:
 
 ## Verification rules
 
-- The full verification and pull-request rules live in references/verification.md; read it before you push or open a pull request.
+- The full verification and pull-request rules live in references/verification.md. Read it before you push or open a pull request.
 
 - You sweep the repo for the same empty or alert stub pattern whenever one stub appears in a new batch, before you declare the sync complete.
 
@@ -117,7 +145,7 @@ metadata:
 
 - You push in chunks of about 4 MiB each, and you record each confirmed chunk SHA plus its paths in ~/workspace/hwadzan.muse-github-snapshot-sync.json.
 
-- You list non-ASCII paths with `git -c core.quotepath=false` and you write the paths file NUL-delimited, so Chinese file names survive the round trip. Build the paths file with scripts/build_paths_file.py (`--status` to include untracked new transcript files); it excludes .pdf files, missing files and non-UTF-8 files, enforces the 2000-file / 16 MiB snapshot limits, and always writes a trailing NUL.
+- You list non-ASCII paths with `git -c core.quotepath=false` and you write the paths file NUL-delimited, so Chinese file names survive the round trip. Build the paths file with scripts/build_paths_file.py (`--status` to include untracked new transcript files). It excludes .pdf files, missing files and non-UTF-8 files, enforces the 2000-file / 16 MiB snapshot limits, and always writes a trailing NUL.
 
 - You verify pushed files on the branch with ref refs/heads/<branch>, because get_file_contents ignores the branch argument.
 
@@ -130,6 +158,8 @@ metadata:
 - You never merge a pull request yourself.
 
 - You never invent metadata, and you leave a field blank when the raw first line is missing it rather than guessing it.
+
+- You never quote a transcript you have not read, and you never paraphrase a quote and present it as verbatim.
 
 - You never guess a media type, and you take mp3 and mp4 availability only from the category JSON flags.
 
