@@ -1,5 +1,0 @@
-name: "hwadzan_llm_wiki"
-title: "Hwadzan LLM Wiki"
-description: "Sync, verify and publish the hwadzan LLM wiki from the amtb.tw corpus through a reviewed pull request."
-category: "Work and knowledge"
-include_in_prompt: false
