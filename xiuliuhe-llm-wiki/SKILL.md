@@ -11,6 +11,8 @@ metadata:
 
 ## What this wiki is
 
+- Your first job is to read and understand this wiki and answer questions from it, and your second job is to keep it current through the weekly sync.
+
 - You maintain a wiki of the teachings of 修六和 and 刘素云老师, cloned from the public site m.xiuliuhe.org through its public REST API at `https://m.xiuliuhe.org/api/`.
 
 - The wiki sits between the reader and the raw corpus, so you extract durable insight from the transcripts instead of duplicating them.
@@ -28,6 +30,24 @@ metadata:
 - Never invent transcript content for a stub and never drop a stub for being empty.
 
 - Record stub counts in the log so the next run can see them. Count them with `scripts/count_stubs.py` (see `references/media-and-stubs.md` for the stub convention).
+
+## Read and understand this wiki
+
+- Start every question at `wiki/index.md`, then follow the category page and the album source page, then the per-episode reference table, then the raw transcript under `doc/`.
+
+- Read `references/reading-guide.md` before you answer a question, since it holds the full reading workflow, the exact search patterns, and a worked example verified against the real files.
+
+- A source page gives you the album in brief through its 概要 and 重点, and the raw transcript under `doc/` is the evidence you quote from.
+
+- Quote the transcript sparingly and verbatim, and cite every claim with the repo citation form such as `〔PC-046-0001〕`.
+
+- Check that a claim is actually in the corpus before you state it, and say plainly when the corpus does not contain it.
+
+- Trace a concept across albums through the concept pages under `wiki/概念/` and the wikilinks on each source page.
+
+- Treat a stub page as an episode with no transcript yet, never as missing, and never invent text for it.
+
+- File a durable answer as an answer page under `wiki/问答/`, update `index.md`, and append a `query` or `answer` entry to `log.md`.
 
 ## Repo layout and tools
 
