@@ -1,5 +1,7 @@
 # AMTB Skills
 
+[![Validate skills](https://github.com/l2yao/amtb-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/l2yao/amtb-skills/actions/workflows/validate-skills.yml)
+
 Agent skills for maintaining the four LLM wikis. Each skill stands alone and teaches an agent the weekly sync, verification, and reviewed pull request workflow for one wiki. All four share the same rules: sync weekly on Mondays at 09:45 Toronto time, push only through the GitHub connector, and open a pull request that the user merges. No skill ever merges its own pull request.
 
 - [xwcz-llm-wiki](xwcz-llm-wiki/) — Maintain the XWCZ 熏聞成種 wiki: run the weekly sync from api.xwcz.org, verify transcripts, and publish through a reviewed pull request.
