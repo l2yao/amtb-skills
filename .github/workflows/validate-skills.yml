@@ -1,0 +1,32 @@
+name: Validate skills
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install skills-ref
+        run: pip install skills-ref==0.1.1
+      - name: Validate every skill against the Agent Skills spec
+        run: |
+          set -euo pipefail
+          for d in */; do
+            if [ -f "${d}SKILL.md" ]; then
+              agentskills validate "$d"
+            fi
+          done
+      - name: Smoke-test skill scripts
+        run: |
+          set -euo pipefail
+          for f in */scripts/*.py; do
+            python3 -m py_compile "$f"
+            python3 "$f" --help >/dev/null
+            echo "OK $f"
+          done
