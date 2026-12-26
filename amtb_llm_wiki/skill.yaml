@@ -1,5 +1,0 @@
-name: "amtb_llm_wiki"
-title: "AMTB LLM Wiki"
-description: "Maintain the AMTB LLM wiki of 淨空老法師 teachings, sync the raw corpus from amtb.tw, ingest series, and publish through reviewed pull requests."
-category: "Work and knowledge"
-include_in_prompt: false
